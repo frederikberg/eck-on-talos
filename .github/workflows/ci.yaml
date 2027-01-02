@@ -101,13 +101,13 @@ jobs:
           helm repo add elastic https://helm.elastic.co
           helm repo update
           helm template eck-operator elastic/eck-operator \
-            --version 3.5.0 \
+            --version 3.6.0 \
             --namespace elastic-system \
             --values kubernetes/eck-operator/values.yaml > /dev/null
       - name: Render eck-stack values
         run: |
           helm template eck-stack elastic/eck-stack \
-            --version 0.20.0 \
+            --version 0.21.0 \
             --namespace elastic-stack \
             --values kubernetes/eck-stack/values.yaml > /dev/null
 
